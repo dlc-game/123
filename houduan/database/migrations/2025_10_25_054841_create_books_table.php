@@ -24,6 +24,18 @@ return new class extends Migration
             $table->text('description');
             $table->string('image')->nullable();
             $table->decimal('price', 10, 2);
+            
+            // 添加外键字段，关联用户（上传者/管理员）
+            $table->unsignedBigInteger('user_id')->nullable();
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('set null');
+            
+            // 添加软删除功能
+            $table->softDeletes();
+            
+            // 为常用查询字段添加索引
+            $table->index('author');
+            $table->index('category');
+            $table->index('created_at');
         });
     }
 

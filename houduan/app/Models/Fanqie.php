@@ -10,6 +10,13 @@ class Fanqie extends Model
     use HasFactory;
 
     /**
+     * 指定表名
+     *
+     * @var string
+     */
+    protected $table = 'books';
+
+    /**
      * The attributes that are mass assignable.
      *
      * @var array<int, string>
@@ -18,7 +25,6 @@ class Fanqie extends Model
         'title',
         'author',
         'publisher',
-        'isbn',
         'category',
         'description',
         'image',
@@ -31,6 +37,6 @@ class Fanqie extends Model
      * @var array<string, string>
      */
     protected $casts = [
-        'price' => 'decimal:2',
+        'price' => 'integer',
     ];
 }

@@ -21,6 +21,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'user_type', // 添加用户类型字段
     ];
 
     /**
@@ -40,5 +41,21 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'user_type' => 'string', // 用户类型字段转换
     ];
+    
+    /**
+     * The "booted" method of the model.
+     *
+     * @return void
+     */
+    protected static function booted()
+    {
+        // 设置默认用户类型
+        static::creating(function ($user) {
+            if (empty($user->user_type)) {
+                $user->user_type = 'user';
+            }
+        });
+    }
 }
